@@ -1,12 +1,14 @@
-import React from "react";
+import React,{useState} from "react";
 import Image from "next/image";
 import assets from "@/public/assets/assets.js";
 import {useClerk,UserButton} from "@clerk/nextjs";
 import { useAppContext } from "@/Context/Appcontext";
+import ChatLabel from "@/Components/ChatLabel";
 
 const Sidebar = ({ expandSlidebar, setExpandSlidebar }) => {
   const {openSignIn} = useClerk();
   const {user}=useAppContext();
+  const [openMenu,setOpenMenu]=useState({id:0,open:false});
   return (
     <div
       className={`flex flex-col justify-between bg-[#212327] pt-7 transition-all z-50 max-md:absolute max-md:h-screen ${
@@ -91,7 +93,7 @@ const Sidebar = ({ expandSlidebar, setExpandSlidebar }) => {
           }`}
         >
           <p className="my-1">Recents</p>
-          {/* ChatLabel */}
+          <ChatLabel openMenu={openMenu} setOpenMenu={setOpenMenu}/>
         </div>
       </div>
 

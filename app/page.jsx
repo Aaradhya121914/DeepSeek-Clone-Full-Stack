@@ -6,7 +6,7 @@ import chat_icon from "@/public/assets/chat_icon.svg";
 import assets from "@/public/assets/assets.js";
 import Sidebar from "@/Components/Sidebar";
 import Promptbox from "@/Components/Promptbox";
-
+import Message from "@/Components/Message";
 
 export default function Home() {
   const [expandSlidebar, setExpandSlidebar] = useState(false);
@@ -33,7 +33,7 @@ export default function Home() {
         </>
        ):(
         <div className="n">
-
+         <Message role="user" content="Hello, I need help with my account."/>
         </div>
        )}
        <Promptbox isLoading={isLoading} setIsLoading={setIsLoading} />
